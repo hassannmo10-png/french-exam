@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French Interactive Exam | منصة الامتحان التفاعلي</title>
+    <meta name="description" content="منصة امتحانات اللغة الفرنسية التفاعلية - الامتحانات التكميلية في الجامعات المصرية">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1 class="loading-title">French Interactive Exam</h1>
+            <p class="loading-subtitle">منصة الامتحان التفاعلي</p>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <p class="loading-text">جاري التحميل...</p>
+        </div>
+    </div>
+
+    <!-- ==================== THEME TOGGLE ==================== -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- ==================== SOUND TOGGLE ==================== -->
+    <button id="sound-toggle" class="sound-toggle" aria-label="تبديل الصوت">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main id="app" class="app">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <section id="home-page" class="page home-page active">
+            <div class="home-bg-animation">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+            </div>
+
+            <div class="home-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1 class="main-title">French Interactive Exam</h1>
+                    <p class="main-subtitle">Interactive French Exam Platform</p>
+                    <div class="exam-badge">
+                        <span class="badge-item"><i class="fas fa-clock"></i> 60 دقيقة</span>
+                        <span class="badge-item"><i class="fas fa-question-circle"></i> 25 سؤال</span>
+                        <span class="badge-item"><i class="fas fa-star"></i> 100 درجة</span>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="hero-illustration">
+                        <i class="fas fa-book-open"></i>
+                        <i class="fas fa-pen-fancy"></i>
+                        <i class="fas fa-language"></i>
+                    </div>
+                </div>
+
+                <div class="student-form-card glass-card">
+                    <h2 class="form-title"><i class="fas fa-user-edit"></i> معلومات الطالب</h2>
+                    <form id="student-form" class="student-form">
+                        <div class="form-group">
+                            <label for="student-name">
+                                <i class="fas fa-user"></i>
+                                اسم الطالب <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="student-name" 
+                                name="studentName" 
+                                placeholder="أدخل اسمك الكامل"
+                                required
+                                autocomplete="name"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="university-name">
+                                <i class="fas fa-university"></i>
+                                الجامعة <span class="optional">(اختياري)</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="university-name" 
+                                name="universityName" 
+                                placeholder="اسم الجامعة"
+                                autocomplete="organization"
+                            >
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-ripple btn-start">
+                            <span>بدء الامتحان</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card glass-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>مؤقت ذكي</h3>
+                        <p>60 دقيقة مع تنبيهات الوقت</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>إحصائيات مفصلة</h3>
+                        <p>تحليل كامل للأداء</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3>شهادة إلكترونية</h3>
+                        <p>للحاصلين على 80%+</p>
+                    </div>
+                    <div class="feature-card glass-card">
+                        <i class="fas fa-moon"></i>
+                        <h3>وضع ليلي</h3>
+                        <p>راحة العين أثناء الدراسة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXAM PAGE ==================== -->
+        <section id="exam-page" class="page exam-page hidden">
+            <!-- Exam Header -->
+            <header class="exam-header">
+                <div class="header-info">
+                    <div class="student-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="exam-student-name">--</span>
+                    </div>
+                    <div class="exam-title-sm">
+                        <i class="fas fa-graduation-cap"></i>
+                        French Exam
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="timer-container">
+                    <div class="timer-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <div class="timer-display" id="timer-display">60:00</div>
+                    <div class="timer-progress">
+                        <div class="timer-progress-bar" id="timer-progress-bar"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="exam-progress-container">
+                <div class="progress-info">
+                    <span id="question-counter">سؤال 1 من 25</span>
+                    <span id="progress-percentage">4%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-wrapper">
+                <div id="question-card" class="question-card glass-card">
+                    <div class="question-number">
+                        <span class="q-num" id="q-num">01</span>
+                        <span class="q-label">سؤال</span>
+                    </div>
+                    <h2 class="question-text" id="question-text">--</h2>
+
+                    <div class="options-container" id="options-container">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="exam-navigation">
+                <button id="btn-prev" class="btn btn-secondary btn-nav" disabled>
+                    <i class="fas fa-arrow-right"></i>
+                    <span>السابق</span>
+                </button>
+
+                <div class="question-dots" id="question-dots">
+                    <!-- Dots injected by JS -->
+                </div>
+
+                <button id="btn-next" class="btn btn-primary btn-nav">
+                    <span>التالي</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <!-- Finish Button -->
+            <div class="finish-section">
+                <button id="btn-finish" class="btn btn-finish">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span>إنهاء الامتحان</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== RESULTS PAGE ==================== -->
+        <section id="results-page" class="page results-page hidden">
+            <div class="results-container">
+                <!-- Result Header -->
+                <div class="result-header">
+                    <div class="result-icon" id="result-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h1 class="result-title" id="result-title">--</h1>
+                    <p class="result-message" id="result-message">--</p>
+                </div>
+
+                <!-- Score Circle -->
+                <div class="score-circle-container">
+                    <div class="score-circle" id="score-circle">
+                        <svg class="score-svg" viewBox="0 0 120 120">
+                            <circle class="score-circle-bg" cx="60" cy="60" r="54"/>
+                            <circle class="score-circle-progress" id="score-circle-progress" cx="60" cy="60" r="54"/>
+                        </svg>
+                        <div class="score-content">
+                            <span class="score-percentage" id="score-percentage">0%</span>
+                            <span class="score-label">النسبة المئوية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade Badge -->
+                <div class="grade-badge" id="grade-badge">
+                    <span id="grade-text">--</span>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon correct"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-value" id="stat-correct">0</div>
+                        <div class="stat-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon wrong"><i class="fas fa-times-circle"></i></div>
+                        <div class="stat-value" id="stat-wrong">0</div>
+                        <div class="stat-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon time"><i class="fas fa-clock"></i></div>
+                        <div class="stat-value" id="stat-time">--</div>
+                        <div class="stat-label">الوقت المستغرق</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon score"><i class="fas fa-star"></i></div>
+                        <div class="stat-value" id="stat-score">0</div>
+                        <div class="stat-label">الدرجة من 100</div>
+                    </div>
+                </div>
+
+                <!-- Difficulty Stats -->
+                <div class="difficulty-stats glass-card">
+                    <h3><i class="fas fa-chart-bar"></i> تحليل الأسئلة</h3>
+                    <div class="difficulty-bars">
+                        <div class="diff-bar">
+                            <span class="diff-label">سهلة</span>
+                            <div class="diff-track">
+                                <div class="diff-fill easy" id="diff-easy"></div>
+                            </div>
+                            <span class="diff-value" id="diff-easy-val">0</span>
+                        </div>
+                        <div class="diff-bar">
+                            <span class="diff-label">صعبة</span>
+                            <div class="diff-track">
+                                <div class="diff-fill hard" id="diff-hard"></div>
+                            </div>
+                            <span class="diff-value" id="diff-hard-val">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rank -->
+                <div class="rank-section glass-card">
+                    <i class="fas fa-crown"></i>
+                    <span class="rank-label">المرتبة:</span>
+                    <span class="rank-value" id="rank-value">--</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="results-actions">
+                    <button id="btn-review-all" class="btn btn-primary btn-ripple">
+                        <i class="fas fa-list-alt"></i>
+                        <span>مراجعة جميع الأسئلة</span>
+                    </button>
+                    <button id="btn-review-wrong" class="btn btn-warning btn-ripple">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>مراجعة الأخطاء فقط</span>
+                    </button>
+                    <button id="btn-download-pdf" class="btn btn-info btn-ripple">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>تحميل التقرير PDF</span>
+                    </button>
+                    <button id="btn-certificate" class="btn btn-success btn-ripple hidden">
+                        <i class="fas fa-certificate"></i>
+                        <span>الشهادة الإلكترونية</span>
+                    </button>
+                    <button id="btn-retry" class="btn btn-secondary btn-ripple">
+                        <i class="fas fa-redo"></i>
+                        <span>إعادة الامتحان</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REVIEW PAGE ==================== -->
+        <section id="review-page" class="page review-page hidden">
+            <div class="review-header">
+                <button id="btn-back-results" class="btn btn-back">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للنتيجة</span>
+                </button>
+                <h2 class="review-title">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span id="review-title-text">مراجعة الأسئلة</span>
+                </h2>
+                <div class="review-filter" id="review-filter">
+                    <span class="filter-badge all active" data-filter="all">الكل</span>
+                    <span class="filter-badge wrong" data-filter="wrong">الأخطاء</span>
+                    <span class="filter-badge correct" data-filter="correct">الصحيحة</span>
+                </div>
+            </div>
+
+            <div class="review-list" id="review-list">
+                <!-- Review items injected by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== CERTIFICATE PAGE ==================== -->
+        <section id="certificate-page" class="page certificate-page hidden">
+            <div class="certificate-container">
+                <div class="certificate-wrapper">
+                    <canvas id="certificate-canvas" width="1000" height="700"></canvas>
+                </div>
+                <div class="certificate-actions">
+                    <button id="btn-download-cert" class="btn btn-primary btn-ripple">
+                        <i class="fas fa-download"></i>
+                        <span>تحميل الشهادة</span>
+                    </button>
+                    <button id="btn-back-cert" class="btn btn-secondary btn-ripple">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>العودة للنتيجة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CONFETTI CANVAS ==================== -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <!-- ==================== MODAL: CONFIRM FINISH ==================== -->
+    <div id="modal-finish" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3 class="modal-title">تأكيد إنهاء الامتحان</h3>
+            <p class="modal-text">
+                هل أنت متأكد من رغبتك في إنهاء الامتحان؟<br>
+                <span id="modal-unanswered">لديك <strong>0</strong> أسئلة لم تجب عليها.</span>
+            </p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn btn-secondary">إلغاء</button>
+                <button id="modal-confirm" class="btn btn-primary">نعم، إنهاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TIME UP ==================== -->
+    <div id="modal-timeup" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <div class="modal-icon timeup">
+                <i class="fas fa-hourglass-end"></i>
+            </div>
+            <h3 class="modal-title">انتهى الوقت!</h3>
+            <p class="modal-text">
+                لقد انتهى الوقت المخصص للامتحان.<br>
+                سيتم عرض نتيجتك الآن.
+            </p>
+            <div class="modal-actions">
+                <button id="modal-timeup-ok" class="btn btn-primary">عرض النتيجة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ==================== PRINTABLE REPORT (Hidden) ==================== -->
+    <div id="printable-report" class="printable-report hidden">
+        <div class="report-header">
+            <h1>تقرير نتيجة الامتحان</h1>
+            <p>French Interactive Exam Platform</p>
+        </div>
+        <div class="report-student-info">
+            <p><strong>اسم الطالب:</strong> <span id="report-name">--</span></p>
+            <p><strong>الجامعة:</strong> <span id="report-uni">--</span></p>
+            <p><strong>التاريخ:</strong> <span id="report-date">--</span></p>
+        </div>
+        <div class="report-score">
+            <h2>الدرجة: <span id="report-score">0</span> / 100</h2>
+            <p>النسبة: <span id="report-percent">0%</span> | التقدير: <span id="report-grade">--</span></p>
+        </div>
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>السؤال</th>
+                    <th>إجابتك</th>
+                    <th>الصحيحة</th>
+                    <th>الحالة</th>
+                    <th>الشرح</th>
+                </tr>
+            </thead>
+            <tbody id="report-tbody">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
